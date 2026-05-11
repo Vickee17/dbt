@@ -1,0 +1,8 @@
+SELECT
+    c.customer_id,
+    c.name,
+    SUM(s.amount) AS total_sales
+FROM {{ ref('stg_customers') }} c
+JOIN {{ ref('stg_sales') }} s
+    ON c.customer_id = s.customer_id
+GROUP BY c.customer_id, c.name
